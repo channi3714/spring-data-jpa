@@ -7,7 +7,7 @@ import lombok.*;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@ToString(of = {"id", "username", "age"})
+@ToString(of = {"id", "userName", "age"})
 public class Member {
 
     @Id
@@ -24,6 +24,14 @@ public class Member {
 
     public Member(String userName) {
         this.userName = userName;
+    }
+
+    public Member(String member, int age, Team team) {
+        this.userName = member;
+        this.age = age;
+        if (team != null) {
+            changeTeam(team);
+        }
     }
 
     public void changeTeam(Team team) {
