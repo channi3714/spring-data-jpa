@@ -50,7 +50,7 @@ public class MemberJpaRepository {
     }
 
     public List<Member> findByUsername(String username) {
-        em.createQuery("Member.findByUsername", Member.class)
+        return em.createQuery("Member.findByUsername", Member.class)
                 .setParameter("username", username)
                 .getResultList();
     }
