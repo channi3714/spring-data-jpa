@@ -45,6 +45,9 @@ class MemberJpaRepositoryTest {
         assertThat(findMember1).isEqualTo(member1);
         assertThat(findMember2).isEqualTo(member2);
 
+//        // 변경 감지
+//        findMember1.setUserName("member!!!!");
+
         //리스트 조회 검증
         List<Member> all = memberJpaRepository.findAll();
         assertThat(all.size()).isEqualTo(2);
