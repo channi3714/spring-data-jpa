@@ -14,7 +14,7 @@ public class Member {
     @GeneratedValue
     @Column(name = "member_id")
     private Long id;
-    private String userName;
+    private String username;
     private int age;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -22,12 +22,17 @@ public class Member {
     private Team team;
 
 
-    public Member(String userName) {
-        this.userName = userName;
+    public Member(String username) {
+        this.username = username;
+    }
+
+    public Member(String username, int age) {
+        this.username = username;
+        this.age = age;
     }
 
     public Member(String member, int age, Team team) {
-        this.userName = member;
+        this.username = member;
         this.age = age;
         if (team != null) {
             changeTeam(team);
