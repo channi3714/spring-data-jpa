@@ -8,6 +8,7 @@ import study.data_jpa.entity.Member;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 public interface MemberRepository extends JpaRepository<Member, Long> {
 
@@ -36,4 +37,8 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     //컬렉션 파라미터 바인딩은 in절 형태로 제공함. 실무에서 많이 사용됌.
     @Query("select m from Member m where m.username in :names")
     List<Member> findByNames(@Param("names") Collection<String> names); //나중에 다른 애들도 받을 수 있으니 List보다 상위인 Collection
+
+    List<Member> findListByUsername(String username); //컬렉션
+    Member findMemberByUsername(String username); //단건
+    Optional<Member> findOptionalByUsername(String username); //단건 Optional
 }
