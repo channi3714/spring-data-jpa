@@ -260,4 +260,21 @@ class MemberRepositoryTest {
         }
 
     }
+
+    @Test
+    public void queryHint() {
+        //given
+        Member member1 = memberRepository.save(new Member("member1", 10));
+        em.flush();
+        em.clear();
+
+        //when
+        //findReadOnlyByUsername은 쿼리 힌트로 리드온리로 설정했기 때문에 변경감지를 하지 않음. 읽기로만 최적화를 다 해버림.
+        //이거를 그래서 왜 쓰냐. 크게 성능이 차이나지 않을 수 있지만 진짜 트래픽이 많이 몰리는 경우.
+        //변경감지란 기본적으로 원본이랑 비교를 해야하기 때문에 엔티티를 두개를 만들어서 관리해야함. -> 읽기만 할거면 변경감지를 꺼버림.
+        Member findMember = memberRepository.findReadOnlyByUsername("member1");
+        findMember.setUsername("member2");
+
+        em.flush();
+    }
 }
