@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import study.data_jpa.dto.MemberDto;
@@ -42,11 +43,17 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     List<Member> findByNames(@Param("names") Collection<String> names); //나중에 다른 애들도 받을 수 있으니 List보다 상위인 Collection
 
     List<Member> findListByUsername(String username); //컬렉션
+
     Member findMemberByUsername(String username); //단건
+
     Optional<Member> findOptionalByUsername(String username); //단건 Optional
 
     //spring-data-jpa에서 page기능을 쓰면 자동으로 total count query가 날아가는데 이게 디비가 조금만 복잡해져도 다 조인을 하기 때문에 쓸데없는 조인이 성능을 방해하지 않도록 이 카운트 쿼리를 분리해서 해야함.
     @Query(value = "select m from Member m left join m.team t",
-    countQuery = "select count(m) from Member m")
+            countQuery = "select count(m) from Member m")
     Page<Member> findByAge(int age, Pageable pageable);
+
+    @Modifying(clearAutomatically = true)
+    @Query("update Member m set m.age = m.age + 1 where m.age >= :age")
+    int bulkAgePlus(@Param("age") int age);
 }
