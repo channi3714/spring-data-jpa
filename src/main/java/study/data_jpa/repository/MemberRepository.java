@@ -45,5 +45,8 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     Member findMemberByUsername(String username); //단건
     Optional<Member> findOptionalByUsername(String username); //단건 Optional
 
-    Slice<Member> findByAge(int age, Pageable pageable);
+    //spring-data-jpa에서 page기능을 쓰면 자동으로 total count query가 날아가는데 이게 디비가 조금만 복잡해져도 다 조인을 하기 때문에 쓸데없는 조인이 성능을 방해하지 않도록 이 카운트 쿼리를 분리해서 해야함.
+    @Query(value = "select m from Member m left join m.team t",
+    countQuery = "select count(m) from Member m")
+    Page<Member> findByAge(int age, Pageable pageable);
 }
