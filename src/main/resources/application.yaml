@@ -13,6 +13,13 @@ spring:
 #        show_sql: true
         format_sql: true
 
+  data:
+    web:
+      pageable:
+        default-page-size: 10
+        max-page-size: 2000
+#        one-indexed-parameters: true
+
 logging.level:
   org.hibernate.SQL: debug
 #  org.hibernate.type: trace  #파라미터 바인딩까지 어떻게 되는지 볼 수 있는 옵션
