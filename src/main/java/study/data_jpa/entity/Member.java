@@ -13,7 +13,7 @@ import lombok.*;
         query = "select m from Member m where m.username = :username" //장점: 애플리케이션 실행시점에 얘를 한번 파싱을 해서 오류를 잡아낼 수 있음. 파라미터가 m.username이 m.fdjsakname이렇게 잘못 적어도 잡아줌.
 )
 @NamedEntityGraph(name = "Member.all", attributeNodes = @NamedAttributeNode("team"))
-public class Member {
+public class Member extends JpaBaseEntity {
 
     @Id
     @GeneratedValue
